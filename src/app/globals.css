@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep Teal Green primary palette */
+  --color-forest-950: #062223;
+  --color-forest-900: #0b3b3c;
+  --color-forest-800: #114e50;
+  --color-forest-700: #186769;
+  --color-forest-100: #e1efef;
+  --color-forest-50: #f1f8f8;
+
+  /* Warm Deep Teal-Slate neutrals */
+  --color-charcoal-950: #0a1617;
+  --color-charcoal-900: #132122;
+  --color-charcoal-800: #1f3132;
+  --color-charcoal-700: #314445;
+  --color-charcoal-600: #475a5b;
+  --color-charcoal-500: #637677;
+  --color-charcoal-400: #859697;
+  --color-charcoal-200: #e3dcd1;
+
+  /* Subtle Coral Orange accent palette */
+  --color-gold-600: #c44f34;
+  --color-gold-500: #e56b4e;
+  --color-gold-400: #ef866b;
+  --color-gold-300: #f5aa96;
+  --color-gold-200: #fad2c7;
+  --color-gold-50: #fdf3f0;
+
+  /* Warm Ivory surfaces */
+  --color-ivory-100: #f2ebe0;
+  --color-ivory-50: #faf7f0;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #faf7f0;
+  color: #132122;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Architectural grid in subtle deep teal */
+.bg-architectural-grid {
+  background-image: linear-gradient(to right, rgba(11, 59, 60, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 59, 60, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* 3D Perspective utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 3D Floating card animation */
+@keyframes float3d {
+  0%, 100% {
+    transform: translateY(0px) rotateX(2deg) rotateY(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(-2deg) rotateY(3deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3d 6s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-3d {
+    animation: none !important;
+  }
+}
